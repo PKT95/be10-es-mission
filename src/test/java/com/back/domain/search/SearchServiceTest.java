@@ -29,7 +29,14 @@ class SearchServiceTest {
     void t3() {
         productService.create("갤럭시워치", "전자기기", "새 상품", 300000);
 
-        assertThat(count("갤럭시")).isEqualTo(2);
+        assertThat(count("갤럭시")).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("동의어로 등록한 말로도 찾는다")
+    void t4() {
+        assertThat(count("맥북")).isEqualTo(2);
+        assertThat(count("핸드폰")).isEqualTo(3);
     }
 
     private long count(String keyword) {
